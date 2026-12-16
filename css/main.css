@@ -1,0 +1,587 @@
+@import url('config.css');
+
+/* Navegação */
+.navbar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(1.4rem, 5vw, 5rem);
+    width: 100%;
+    min-height: 76px;
+    padding: 12px 5vw;
+    background: rgba(255, 255, 255, .88);
+    border-bottom: 1px solid rgba(23, 37, 84, .07);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+.navbar a { text-decoration: none; }
+.navbar button {
+    position: relative;
+    border: 0;
+    background: transparent;
+    padding: 10px 2px;
+    font: 600 .94rem var(--ft-texto);
+    letter-spacing: .01em;
+    color: var(--cor-texto2);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color .25s ease, transform .25s ease;
+}
+.navbar button::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 2px;
+    width: 100%;
+    height: 2px;
+    background: var(--cor-deco2);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s ease;
+}
+.navbar button:hover, .navbar button.isVisible { color: var(--cor-deco); }
+.navbar button:hover { transform: translateY(-2px); }
+.navbar button.isVisible::after, .navbar button:hover::after { transform: scaleX(1); }
+
+/* Hero */
+.present {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: min(850px, 100svh);
+    padding: 110px 8vw 70px;
+    background: url("../img/inicial-bg.png") center / cover no-repeat;
+}
+.present::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgba(10, 22, 55, .20), transparent 76%);
+}
+.little-boutme {
+    width: min(760px, 90%);
+    margin: 0;
+    animation: aparecer .9s ease both;
+}
+.hero-kicker, .section-index {
+    display: inline-block;
+    font: 700 .72rem var(--ft-texto);
+    letter-spacing: .19em;
+    color: var(--cor-deco2);
+}
+.hero-kicker { margin-bottom: 22px; color: rgba(245, 246, 248, .78); }
+.nome {
+    display: block;
+    font: 800 clamp(3.6rem, 8vw, 7.2rem)/.99 var(--ft-title);
+    letter-spacing: -.065em;
+    color: var(--cor-texto3);
+    text-shadow: 0 8px 30px rgba(0,0,0,.12);
+}
+.little-boutme hr {
+    width: min(520px, 80%);
+    height: 2px;
+    margin: 28px 0 20px;
+    border: 0;
+    background: linear-gradient(90deg, var(--cor-deco2), rgba(245,246,248,.65));
+}
+.little-boutme .text1 {
+    font: 500 clamp(1.1rem, 2vw, 1.6rem) var(--ft-texto);
+    letter-spacing: .04em;
+}
+.saiba-mais {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    align-self: center;
+    margin-top: clamp(70px, 14vh, 150px);
+    color: var(--cor-texto3);
+    font: 600 .95rem var(--ft-texto);
+    text-decoration: none;
+    opacity: .9;
+    transition: gap .25s ease, opacity .25s ease;
+}
+.saiba-mais:hover { gap: 22px; opacity: 1; }
+.saiba-mais .seta { font-size: 1.5rem; animation: flutuar 2s ease-in-out infinite; }
+
+/* Seções */
+#sobre, #habils, #projects, #contato { scroll-margin-top: 90px; }
+#sobre {
+    padding: clamp(70px, 9vw, 125px) max(7vw, calc((100vw - var(--largura-conteudo)) / 2));
+    background: url("../img/sobre-bg.png") center / cover no-repeat;
+}
+#sobre > div { max-width: 850px; margin: 36px auto 0; }
+#sobre .text2 { line-height: 1.9; color: #344054; }
+#sobre .text1 { font-weight: 600; color: var(--cor-deco); }
+
+#habils {
+    margin-top: 0;
+    padding: clamp(70px, 8vw, 110px) max(6vw, calc((100vw - var(--largura-conteudo)) / 2));
+    background: url("../img/habils-bg.png") right center / cover no-repeat;
+}
+.cards {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+    margin: 58px auto 70px;
+}
+.cartao {
+    min-width: 0;
+    height: 340px;
+    perspective: 1100px;
+    cursor: pointer;
+    outline: none;
+}
+.cartao:focus-visible .cartao-frente { outline: 3px solid var(--cor-deco2); outline-offset: 4px; }
+.cartao-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform .7s cubic-bezier(.2,.75,.2,1);
+}
+.cartao.virado .cartao-inner { transform: rotateY(180deg); }
+.cartao-frente, .cartao-verso {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 24px 18px;
+    overflow: hidden;
+    background: rgba(245, 246, 248, .94);
+    border: var(--borda-suave);
+    border-top: 3px solid var(--cor-deco2);
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(23, 37, 84, .06);
+    text-align: center;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+.cartao-frente { transition: box-shadow .3s ease, transform .3s ease; }
+.cartao:hover .cartao-frente { box-shadow: var(--sombra-suave); }
+.cartao-verso { transform: rotateY(180deg); border-top-color: var(--cor-deco); }
+.card-img { width: min(110px, 65%); height: 110px; object-fit: contain; }
+.cartao .title2 { margin: 0; font-size: 1.45rem; }
+.cartao-verso .text2 { font-size: .88rem; line-height: 1.65; }
+.cartao-verso .title3 { font-size: 1rem; }
+.click {
+    color: var(--cor-texto2);
+    font: 500 .78rem var(--ft-texto);
+    opacity: .85;
+    transition: opacity .2s ease;
+}
+.estat {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 28px 36px;
+    background: var(--cor-fundo);
+    border: var(--borda-suave);
+    border-radius: 22px;
+    box-shadow: var(--sombra-suave);
+}
+.estat > div { padding: 8px 16px; }
+.estat > div + div { border-left: 1px solid rgba(23,37,84,.12); }
+.estat .title4 { margin: 0 0 8px; font-size: 1rem; color: var(--cor-texto2); }
+.estat .title2 { margin: 0; font-size: 2.3rem; font-weight: 800; color: var(--cor-deco); }
+
+/* Projetos */
+#projects {
+    padding: clamp(75px, 9vw, 120px) 6vw 30px;
+    background: var(--cor-fundo);
+}
+#projects > .text3 { max-width: 720px; margin: 18px auto 42px; line-height: 1.7; color: var(--cor-texto2); }
+.my-projs {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    max-width: var(--largura-conteudo);
+    margin: 0 auto;
+}
+.projeto {
+    display: grid;
+    grid-template-columns: minmax(260px, .9fr) 1.1fr;
+    align-items: center;
+    gap: clamp(25px, 4vw, 58px);
+    width: 100%;
+    padding: clamp(22px, 3vw, 42px);
+    background: var(--cor-fundo2);
+    border: var(--borda-suave);
+    border-radius: 24px;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+.projeto:hover { transform: translateY(-4px); box-shadow: var(--sombra-suave); }
+.pj-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    height: auto;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 12px 28px rgba(23,37,84,.10);
+}
+.projeto .title4 { display: inline-block; margin-bottom: 4px; font-size: clamp(1.5rem, 2.4vw, 2rem); }
+.projeto .text2 { line-height: 1.75; color: #344054; }
+.projeto .title3 { margin: 22px 0 8px; }
+.func { padding-left: 1.25rem; margin: 8px 0 0; }
+.func li { padding: 3px 0 3px 4px; line-height: 1.5; }
+.func li::marker { color: var(--cor-deco2); }
+
+/* Contato e rodapé */
+#contato {
+    margin-top: clamp(80px, 10vw, 140px);
+    padding: 60px max(7vw, calc((100vw - var(--largura-conteudo)) / 2)) 65px;
+    background: var(--cor-fundo2);
+}
+.contato-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 35px;
+    margin: 42px 0 0;
+}
+.info { display: flex; align-items: center; gap: 16px; margin: 16px 0; }
+.contato-img { width: 34px; height: 34px; object-fit: contain; }
+.contato-link { text-decoration: none; transition: color .2s ease; }
+.contato-link:hover { color: var(--cor-deco2); }
+.contato-info > div:last-child { max-width: 420px; text-align: right; }
+.rodape {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 7vw;
+    background: var(--cor-deco);
+    color: rgba(255,255,255,.75);
+    font: 500 .82rem var(--ft-texto);
+}
+.rodape a { color: white; text-decoration: none; }
+.rodape a:hover { text-decoration: underline; }
+
+/* Tipografia */
+.text1 { font: 400 1.5rem/1.6 var(--ft-texto); color: var(--cor-texto); }
+.text2 { font: 400 1rem/1.7 var(--ft-texto); color: var(--cor-texto); }
+.text3 { font: 400 1.15rem/1.6 var(--ft-texto); color: var(--cor-texto); }
+.title1 {
+    margin-top: 12px;
+    font: 800 clamp(2.4rem, 5vw, 3.7rem)/1.15 var(--ft-title);
+    letter-spacing: -.045em;
+    color: var(--cor-texto);
+}
+.title2 { font: 700 1.8rem var(--ft-title); color: var(--cor-texto); }
+.title3 { font: 700 1.05rem var(--ft-texto); color: var(--cor-deco); }
+.title4 { font: 700 2rem/1.3 var(--ft-title); color: var(--cor-deco); }
+.deco-line {
+    width: min(230px, 42vw);
+    height: 3px;
+    margin: 16px auto 0;
+    border: 0;
+    background: linear-gradient(90deg, var(--cor-deco2), rgba(36,99,235,.12));
+}
+#habils .deco-line { margin-left: 0; }
+#contato .deco-line { margin-left: 0; }
+
+/* Entrada suave dos elementos */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+/* Responsividade */
+@media (max-width: 1050px) {
+    .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cartao { height: 320px; }
+    .projeto { grid-template-columns: minmax(220px, .8fr) 1.2fr; }
+}
+@media (max-width: 700px) {
+    .navbar { justify-content: flex-start; gap: 26px; min-height: 64px; padding: 8px 20px; overflow-x: auto; }
+    .navbar button { font-size: .84rem; }
+    .present { min-height: 88svh; padding: 100px 7vw 55px; background-position: 58% center; }
+    .little-boutme { width: 100%; margin-top: 8vh; }
+    .nome { font-size: clamp(3.4rem, 16vw, 5.5rem); }
+    .little-boutme hr { width: 78%; margin: 22px 0 16px; }
+    .saiba-mais { margin-top: auto; padding-top: 80px; }
+    #sobre { padding: 72px 7vw; }
+    #sobre .text2 { text-align: left; font-size: .96rem; }
+    #habils { padding: 72px 6vw; }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin: 38px auto 45px; }
+    .cartao { height: 300px; }
+    .cartao-frente, .cartao-verso { padding: 18px 12px; }
+    .card-img { height: 82px; }
+    .cartao .title2 { font-size: 1.25rem; }
+    .cartao-verso .text2 { font-size: .78rem; }
+    .estat { gap: 4px; margin: 0 6vw; padding: 20px 8px; border-radius: 16px; }
+    .estat > div { padding: 6px 4px; }
+    .estat .title4 { font-size: .75rem; }
+    .estat .title2 { font-size: 1.8rem; }
+    #projects { padding: 75px 6vw 10px; }
+    .projeto { grid-template-columns: 1fr; gap: 22px; padding: 18px; border-radius: 19px; }
+    .pj-img { aspect-ratio: 16 / 9; }
+    .projeto .text2 { font-size: .93rem; }
+    .contato-info { align-items: flex-start; flex-direction: column; gap: 20px; }
+    .contato-info > div:last-child { text-align: left; }
+    .contato-info .title4 { font-size: 1.6rem; }
+    #contato { padding: 55px 7vw; }
+    .info { gap: 12px; }
+    .contato-img { width: 28px; height: 28px; }
+    .info .text3 { font-size: .98rem; }
+    .rodape { padding: 20px 7vw; font-size: .75rem; }
+    .section-index { font-size: .64rem; }
+}
+@media (max-width: 380px) {
+    .cards { grid-template-columns: 1fr; }
+    .cartao { height: 280px; }
+    .estat .title4 { font-size: .68rem; }
+}
+
+/* =========================================================
+   RESPONSIVIDADE REFINADA
+   Breakpoints: telas grandes, tablets, celulares e paisagem.
+   Mantém a paleta, as imagens e a estrutura do portfólio.
+   ========================================================= */
+
+/* Evita que elementos com conteúdo longo provoquem overflow. */
+html { overflow-x: clip; }
+img { max-width: 100%; }
+.navbar { box-sizing: border-box; }
+
+/* Notebooks menores e tablets em paisagem */
+@media (min-width: 701px) and (max-width: 1100px) {
+    .navbar { gap: clamp(1.5rem, 4vw, 3rem); }
+    .present { min-height:  min(820px, 92svh); padding-inline: 7vw; }
+    .nome { font-size: clamp(4.4rem, 9vw, 6.5rem); }
+
+    #sobre { padding-inline: 9vw; }
+    #habils { padding-inline: 6vw; }
+    .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .cartao { height: clamp(300px, 34vw, 350px); }
+    .cartao-verso { padding: 20px 15px; }
+    .cartao-verso .text2 { font-size: .86rem; }
+
+    .projeto {
+        grid-template-columns: minmax(220px, .85fr) 1.15fr;
+        gap: 26px;
+        padding: 26px;
+    }
+    .pj-img { aspect-ratio: 4 / 3; }
+    .projeto .text2 { font-size: .94rem; }
+    #contato { padding-inline: 8vw; }
+}
+
+/* Celulares e tablets em retrato */
+@media (max-width: 700px) {
+    .navbar {
+        justify-content: flex-start;
+        gap: 24px;
+        min-height: 62px;
+        padding: 7px 18px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+    .navbar::-webkit-scrollbar { display: none; }
+    .navbar a { flex: 0 0 auto; }
+    .navbar button { min-height: 42px; font-size: .86rem; }
+
+    .present {
+        min-height:  min(790px, 100svh);
+        min-height: max(620px, 100svh);
+        padding: 100px 7vw 42px;
+        background-position: 59% center;
+    }
+    .present::before {
+        background: linear-gradient(90deg, rgba(10, 22, 55, .38), rgba(10, 22, 55, .06) 100%);
+    }
+    .little-boutme { width: 100%; margin-top: 2vh; }
+    .hero-kicker { max-width: 95%; font-size: .61rem; letter-spacing: .13em; line-height: 1.6; }
+    .nome { font-size: clamp(3.35rem, 15.5vw, 5.4rem); line-height: 1.02; }
+    .little-boutme hr { width: min(78%, 360px); margin: 22px 0 16px; }
+    .little-boutme .text1 { font-size: clamp(1.05rem, 4.5vw, 1.35rem); }
+    .saiba-mais { margin-top: auto; padding-top: 80px; font-size: .88rem; }
+
+    #sobre, #habils, #projects, #contato { scroll-margin-top: 72px; }
+    #sobre { padding: 72px 7vw; background-position: center; }
+    #sobre > div { margin-top: 26px; }
+    #sobre > div[style] { text-align: left !important; }
+    #sobre .text2 { font-size: .96rem; line-height: 1.8; }
+    #sobre .text1 { font-size: 1.25rem; }
+
+    #habils { padding: 72px 6vw; background-position: 65% center; }
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+        margin: 38px auto 45px;
+    }
+    .cartao { height: clamp(270px, 68vw, 320px); }
+    .cartao-frente, .cartao-verso { gap: 11px; padding: 17px 11px; border-radius: 15px; }
+    .card-img { width: min(88px, 65%); height: 82px; }
+    .cartao .title2 { font-size: 1.2rem; }
+    .cartao-verso .title3 { font-size: .9rem; }
+    .cartao-verso .text2 { font-size: .76rem; line-height: 1.5; }
+    .click { font-size: .72rem; }
+
+    .estat {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 3px;
+        margin: 0 5vw;
+        padding: 18px 7px;
+        border-radius: 16px;
+    }
+    .estat > div { padding: 7px 3px; }
+    .estat > div + div { border-left: 1px solid rgba(23,37,84,.12); }
+    .estat .title4 { font-size: clamp(.64rem, 2.5vw, .8rem); line-height: 1.35; }
+    .estat .title2 { font-size: clamp(1.45rem, 6vw, 1.85rem); }
+
+    #projects { padding: 75px 6vw 10px; }
+    #projects > .text3 { max-width: 520px; font-size: .98rem; margin: 16px auto 32px; }
+    .my-projs { gap: 19px; }
+    .projeto {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+        padding: 17px;
+        border-radius: 18px;
+    }
+    .pj-img { width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; }
+    .projeto .title4 { font-size: 1.45rem; }
+    .projeto .text2 { font-size: .91rem; line-height: 1.7; }
+    .projeto .title3 { margin-top: 17px; }
+    .func { padding-left: 1.1rem; }
+    .func li { font-size: .88rem; }
+
+    #contato { margin-top: 75px; padding: 55px 7vw; }
+    .contato-info { align-items: flex-start; flex-direction: column; gap: 20px; margin-top: 30px; }
+    .contato-info > div:last-child { max-width: 100%; text-align: left; }
+    .contato-info .title4 { font-size: 1.45rem; }
+    .info { gap: 12px; margin: 14px 0; }
+    .contato-img { width: 27px; height: 27px; }
+    .info .text3 { font-size: .96rem; overflow-wrap: anywhere; }
+
+    .rodape { flex-direction: column; align-items: flex-start; gap: 8px; padding: 19px 7vw; font-size: .75rem; }
+    .title1 { font-size: clamp(2.25rem, 9vw, 3rem); }
+    .section-index { font-size: .62rem; }
+}
+
+/* Celulares estreitos */
+@media (max-width: 390px) {
+    .navbar { gap: 19px; padding-inline: 14px; }
+    .navbar button { font-size: .79rem; }
+    .present { padding-inline: 6vw; }
+    .nome { font-size: clamp(3.05rem, 15vw, 3.8rem); }
+    .hero-kicker { font-size: .55rem; }
+
+    .cards { grid-template-columns: 1fr; max-width: 330px; }
+    .cartao { height: 285px; }
+    .card-img { height: 90px; }
+    .cartao-verso .text2 { font-size: .84rem; }
+    .cartao-verso .title3 { font-size: 1rem; }
+
+    .estat { margin-inline: 3vw; padding-inline: 4px; }
+    .estat .title4 { font-size: .62rem; }
+    .estat .title2 { font-size: 1.4rem; }
+    .projeto { padding: 14px; }
+    .projeto .title4 { font-size: 1.3rem; }
+}
+
+/* Celulares em paisagem: evita hero excessivamente alto e cartões apertados. */
+@media (max-width: 900px) and (orientation: landscape) {
+    .navbar { min-height: 54px; padding-block: 4px; }
+    .present { min-height: 650px; padding-top: 82px; }
+    .little-boutme { margin-top: 0; }
+    .nome { font-size: clamp(3.4rem, 8vw, 5.2rem); }
+    .saiba-mais { margin-top: 55px; padding-top: 0; }
+    .cartao { height: 310px; }
+}
+
+/* Acessibilidade: não depende de hover para indicar elementos interativos. */
+@media (hover: none) {
+    .click { opacity: 1; visibility: visible; }
+    .projeto:hover { transform: none; box-shadow: none; }
+}
+
+
+/* Visualizador ampliado das imagens dos projetos */
+.pj-img {
+    cursor: zoom-in;
+    transition: transform .3s ease, filter .3s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+    .pj-img:hover { filter: brightness(.92); }
+}
+.pj-img:focus-visible { outline: 3px solid var(--cor-deco2); outline-offset: 4px; }
+.image-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    padding: 56px 4vw 28px;
+    box-sizing: border-box;
+    background: rgba(7, 14, 34, .94);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .25s ease, visibility .25s ease;
+}
+.image-lightbox.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+.lightbox-image {
+    display: block;
+    max-width: 94vw;
+    max-height: 84vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 18px 70px rgba(0, 0, 0, .35);
+    transform: scale(.97);
+    transition: transform .25s ease;
+}
+.image-lightbox.is-open .lightbox-image { transform: scale(1); }
+.lightbox-close {
+    position: absolute;
+    top: 14px;
+    right: 22px;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    background: rgba(255,255,255,.1);
+    color: #fff;
+    font: 300 2rem/1 var(--ft-texto);
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+.lightbox-close:hover { background: rgba(255,255,255,.22); transform: rotate(90deg); }
+.lightbox-caption {
+    margin: 0;
+    color: rgba(255,255,255,.82);
+    font: 500 .9rem var(--ft-texto);
+    text-align: center;
+}
+body.lightbox-active { overflow: hidden; }
+@media (max-width: 600px) {
+    .image-lightbox { padding: 64px 3vw 24px; }
+    .lightbox-image { max-width: 96vw; max-height: 78vh; border-radius: 6px; }
+    .lightbox-close { top: 10px; right: 12px; width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .image-lightbox, .lightbox-image, .pj-img, .lightbox-close { transition: none; }
+}
